@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "future-hack",
+  "version": "${version}",
+  "name": "Future Hack",
+  "description": "Meteor Client addon - RegionMap minimap + LightAnomaly finder (Minecraft 1.21.4)",
+  "authors": ["Thành Bell , SANKE Bell , KhoiDao (original Future Hack)"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": ["com.futurehack.FutureHackAddon"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "1.21.4",
+    "meteor-client": "*"
+  }
+}
