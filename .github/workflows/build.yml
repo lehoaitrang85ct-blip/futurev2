@@ -1,0 +1,35 @@
+
+name: Build Future Hack
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.12
+
+      - name: Build JAR
+        run: gradle build
+        working-directory: Future-hack-1.21.4-source
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Future-Hack
+          path: Future-hack-1.21.4-source/build/libs/*.jar
